@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3a3a"/>
+      <stop offset="1" stop-color="#1c1c1c"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="url(#bg)"/>
+  <rect x="4.5" y="4.5" width="119" height="119" rx="25.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+  <!-- Chevrons: the CLI prompt -->
+  <g fill="none" stroke="#22d3ee" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="33,47 19,64 33,81"/>
+    <polyline points="95,47 109,64 95,81"/>
+  </g>
+  <!-- "I" from the INSTRUCTOR logo (condensed Inconsolata) -->
+  <path fill="#f5f5f5" transform="translate(45.1 93.9) scale(0.8)" d="M6.7678857421875 0.0V-9.7919677734375H18.11968505859375V-64.8720263671875H7.28386962890625V-74.75999999999999H39.959384765624996V-64.8720263671875H28.65558837890625V-9.70796630859375H40.499377441406246V0.0Z"/>
+</svg>

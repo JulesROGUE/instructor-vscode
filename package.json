@@ -2,7 +2,7 @@
   "name": "instructor-vscode",
   "displayName": "Instructor",
   "description": "Run, preview, install and publish Instructor AI tasks (INSTRUCTOR.md) from VS Code, powered by the instructor CLI.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "julesrogue",
   "license": "MIT",
   "repository": {
@@ -306,5 +306,10 @@
   "devDependencies": {
     "@vscode/test-electron": "^2.4.1",
     "@vscode/vsce": "^3.2.1"
+  },
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#1c1c1c",
+    "theme": "dark"
   }
 }

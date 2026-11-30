@@ -1,7 +1,14 @@
-# Instructor for VS Code
+<p align="center">
+  <img src="https://raw.githubusercontent.com/JulesROGUE/instructor-vscode/main/media/icon.png" alt="Instructor" width="96">
+</p>
 
-[![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/JulesROGUE.instructor-vscode?label=VS%20Code%20Marketplace)](https://marketplace.visualstudio.com/items?itemName=JulesROGUE.instructor-vscode)
-[![npm](https://img.shields.io/npm/v/instructor-cli.svg?label=instructor-cli)](https://www.npmjs.com/package/instructor-cli)
+<h1 align="center">Instructor for VS Code</h1>
+
+<p align="center">
+  <a href="https://marketplace.visualstudio.com/items?itemName=JulesROGUE.instructor-vscode"><img src="https://img.shields.io/visual-studio-marketplace/v/JulesROGUE.instructor-vscode?label=VS%20Code%20Marketplace" alt="VS Code Marketplace"></a>
+  <a href="https://www.npmjs.com/package/instructor-cli"><img src="https://img.shields.io/npm/v/instructor-cli.svg?label=instructor-cli" alt="instructor-cli on npm"></a>
+  <a href="https://github.com/JulesROGUE/instructor-vscode"><img src="https://img.shields.io/badge/GitHub-JulesROGUE%2Finstructor--vscode-181717?logo=github" alt="GitHub"></a>
+</p>
 
 Install: search **Instructor** in the Extensions view, or `code --install-extension JulesROGUE.instructor-vscode`.
 
