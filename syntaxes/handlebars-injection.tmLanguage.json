@@ -1,0 +1,25 @@
+{
+  "scopeName": "instructor.handlebars.injection",
+  "injectionSelector": "L:text.html.markdown -markup.fenced_code -markup.inline.raw -comment",
+  "patterns": [{ "include": "#mustache" }],
+  "repository": {
+    "mustache": {
+      "begin": "\\{\\{(?:([#/])([A-Za-z_][\\w-]*)|(else)\\b)?",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.tag.begin.handlebars" },
+        "1": { "name": "keyword.control.handlebars" },
+        "2": { "name": "keyword.control.handlebars" },
+        "3": { "name": "keyword.control.handlebars" }
+      },
+      "end": "\\}\\}",
+      "endCaptures": { "0": { "name": "punctuation.definition.tag.end.handlebars" } },
+      "contentName": "meta.embedded.handlebars",
+      "patterns": [
+        { "match": "\"[^\"]*\"|'[^']*'", "name": "string.quoted.handlebars" },
+        { "match": "\\b(eq|ne|includes|join|this)\\b", "name": "support.function.handlebars" },
+        { "match": "[\\(\\)]", "name": "punctuation.section.handlebars" },
+        { "match": "[A-Za-z_][\\w.-]*", "name": "variable.other.handlebars" }
+      ]
+    }
+  }
+}

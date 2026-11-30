@@ -1,0 +1,49 @@
+{
+  "Instructor task": {
+    "prefix": ["task", "instructor"],
+    "description": "New Instructor task (form + prompt)",
+    "body": [
+      "---",
+      "task: ${1:task-name}",
+      "description: ${2:What this task does}",
+      "mode: ${3|interactive,headless|}",
+      "questions:",
+      "  - id: ${4:name}",
+      "    type: ${5|text,select,multiselect,confirm|}",
+      "    message: ${6:Question?}",
+      "---",
+      "",
+      "${7:Prompt for the agent, using {{$4\\}\\} and {{project.name\\}\\}.}",
+      ""
+    ]
+  },
+  "Instructor question: text": {
+    "prefix": "q-text",
+    "body": ["  - id: ${1:name}", "    type: text", "    message: ${2:Question?}", "    placeholder: ${3:Example}", "    required: ${4|true,false|}"]
+  },
+  "Instructor question: select": {
+    "prefix": "q-select",
+    "body": ["  - id: ${1:choice}", "    type: select", "    message: ${2:Which one?}", "    choices: [${3:A, B, C}]", "    default: ${4:A}"]
+  },
+  "Instructor question: multiselect": {
+    "prefix": "q-multiselect",
+    "body": ["  - id: ${1:items}", "    type: multiselect", "    message: ${2:Which ones?}", "    choices: [${3:A, B, C}]"]
+  },
+  "Instructor question: confirm": {
+    "prefix": "q-confirm",
+    "body": ["  - id: ${1:flag}", "    type: confirm", "    message: ${2:Do it?}", "    default: ${3|true,false|}"]
+  },
+  "Instructor question answered by AI": {
+    "prefix": "q-ai",
+    "description": "Question the agent answers from the project (never shown to the user)",
+    "body": ["  - id: ${1:style}", "    type: ${2|select,text,confirm,multiselect|}", "    message: ${3:Which styling approach does the project use?}", "    choices: [${4:css-modules, tailwind}]", "    answer: ai"]
+  },
+  "Instructor condition": {
+    "prefix": "if",
+    "body": ["{{#if ${1:flag}}}", "$0", "{{/if}}"]
+  },
+  "Instructor list join": {
+    "prefix": "join",
+    "body": ["{{join ${1:items} \", \"}}"]
+  }
+}

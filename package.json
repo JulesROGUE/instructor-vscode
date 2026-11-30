@@ -1,0 +1,310 @@
+{
+  "name": "instructor-vscode",
+  "displayName": "Instructor",
+  "description": "Run, preview, install and publish Instructor AI tasks (INSTRUCTOR.md) from VS Code, powered by the instructor CLI.",
+  "version": "0.1.0",
+  "publisher": "julesrogue",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JulesROGUE/instructor-vscode.git"
+  },
+  "homepage": "https://github.com/JulesROGUE/instructor-vscode#readme",
+  "bugs": {
+    "url": "https://github.com/JulesROGUE/instructor-vscode/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Other",
+    "Snippets"
+  ],
+  "keywords": [
+    "instructor",
+    "ai",
+    "prompt",
+    "claude",
+    "codex",
+    "gemini",
+    "agent",
+    "tasks"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "workspaceContains:**/INSTRUCTOR.md",
+    "workspaceContains:**/INSTRUCTION.md",
+    "workspaceContains:.instructor"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "instructor",
+          "title": "Instructor",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "instructor": [
+        {
+          "id": "instructor.tasks",
+          "name": "Tasks",
+          "icon": "media/activity.svg",
+          "contextualTitle": "Instructor"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "instructor.tasks",
+        "contents": "No Instructor task in this workspace yet.\n[Create INSTRUCTOR.md](command:instructor.init)\n[Create a task](command:instructor.create)\n[Generate a task with AI](command:instructor.generate)\n[Install from a gist](command:instructor.install)\nTasks are run by the [instructor CLI](https://www.npmjs.com/package/instructor-cli)."
+      }
+    ],
+    "commands": [
+      {
+        "command": "instructor.run",
+        "title": "Run Task",
+        "category": "Instructor",
+        "icon": "$(play)"
+      },
+      {
+        "command": "instructor.runInTerminal",
+        "title": "Run Task (Form in Terminal)",
+        "category": "Instructor",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "instructor.preview",
+        "title": "Preview Prompt",
+        "category": "Instructor",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "instructor.publish",
+        "title": "Publish to a GitHub Gist",
+        "category": "Instructor",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "instructor.install",
+        "title": "Install Tasks from a Gist or URL",
+        "category": "Instructor",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "instructor.generate",
+        "title": "Generate a Task with AI",
+        "category": "Instructor",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "instructor.create",
+        "title": "Create a Task",
+        "category": "Instructor",
+        "icon": "$(add)"
+      },
+      {
+        "command": "instructor.init",
+        "title": "Create INSTRUCTOR.md",
+        "category": "Instructor",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "instructor.config",
+        "title": "Choose the AI Agent",
+        "category": "Instructor",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "instructor.login",
+        "title": "Connect to GitHub",
+        "category": "Instructor",
+        "icon": "$(github)"
+      },
+      {
+        "command": "instructor.installCli",
+        "title": "Install or Update the CLI",
+        "category": "Instructor",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "instructor.refresh",
+        "title": "Refresh",
+        "category": "Instructor",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "instructor.openTask",
+        "title": "Open Task Definition",
+        "category": "Instructor",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "instructor.openLocation",
+        "title": "Open Location",
+        "category": "Instructor"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "instructor.install",
+          "when": "view == instructor.tasks",
+          "group": "navigation@1"
+        },
+        {
+          "command": "instructor.generate",
+          "when": "view == instructor.tasks",
+          "group": "navigation@2"
+        },
+        {
+          "command": "instructor.refresh",
+          "when": "view == instructor.tasks",
+          "group": "navigation@3"
+        },
+        {
+          "command": "instructor.create",
+          "when": "view == instructor.tasks",
+          "group": "1_create@1"
+        },
+        {
+          "command": "instructor.init",
+          "when": "view == instructor.tasks",
+          "group": "1_create@2"
+        },
+        {
+          "command": "instructor.publish",
+          "when": "view == instructor.tasks",
+          "group": "2_share@1"
+        },
+        {
+          "command": "instructor.login",
+          "when": "view == instructor.tasks",
+          "group": "2_share@2"
+        },
+        {
+          "command": "instructor.config",
+          "when": "view == instructor.tasks",
+          "group": "3_settings@1"
+        },
+        {
+          "command": "instructor.installCli",
+          "when": "view == instructor.tasks",
+          "group": "3_settings@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "instructor.run",
+          "when": "view == instructor.tasks && viewItem =~ /^task\\./",
+          "group": "inline@1"
+        },
+        {
+          "command": "instructor.preview",
+          "when": "view == instructor.tasks && viewItem =~ /^task\\./",
+          "group": "inline@2"
+        },
+        {
+          "command": "instructor.run",
+          "when": "view == instructor.tasks && viewItem =~ /^task\\./",
+          "group": "1_run@1"
+        },
+        {
+          "command": "instructor.runInTerminal",
+          "when": "view == instructor.tasks && viewItem =~ /^task\\./",
+          "group": "1_run@2"
+        },
+        {
+          "command": "instructor.preview",
+          "when": "view == instructor.tasks && viewItem =~ /^task\\./",
+          "group": "1_run@3"
+        },
+        {
+          "command": "instructor.publish",
+          "when": "view == instructor.tasks && viewItem =~ /^task\\./",
+          "group": "2_share@1"
+        },
+        {
+          "command": "instructor.openTask",
+          "when": "view == instructor.tasks && viewItem =~ /^task\\./",
+          "group": "3_open@1"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "instructor.run",
+          "when": "resourceFilename =~ /^INSTRUCT(OR|ION)\\.md$/",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "instructor.openTask",
+          "when": "false"
+        },
+        {
+          "command": "instructor.openLocation",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Instructor",
+      "properties": {
+        "instructor.cliPath": {
+          "type": "string",
+          "default": "instructor",
+          "markdownDescription": "Command or path of the [instructor CLI](https://www.npmjs.com/package/instructor-cli). Install it with `npm i -g instructor-cli`."
+        },
+        "instructor.formStyle": {
+          "type": "string",
+          "enum": [
+            "vscode",
+            "terminal"
+          ],
+          "enumDescriptions": [
+            "Answer the form with VS Code input boxes and pickers, then the task runs in a terminal.",
+            "Let the CLI ask the questions in the terminal (supports \"Save these answers for next time\")."
+          ],
+          "default": "vscode",
+          "description": "Where the task form is shown when running a task."
+        },
+        "instructor.codeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show Run / Preview prompt / Publish above each task in Markdown files."
+        }
+      }
+    },
+    "grammars": [
+      {
+        "scopeName": "instructor.handlebars.injection",
+        "path": "./syntaxes/handlebars-injection.tmLanguage.json",
+        "injectTo": [
+          "text.html.markdown"
+        ]
+      }
+    ],
+    "snippets": [
+      {
+        "language": "markdown",
+        "path": "./snippets/instructor.code-snippets"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "package": "vsce package",
+    "test:integration": "node test/integration/run.js"
+  },
+  "dependencies": {
+    "cross-spawn": "^7.0.6"
+  },
+  "devDependencies": {
+    "@vscode/test-electron": "^2.4.1",
+    "@vscode/vsce": "^3.2.1"
+  }
+}
