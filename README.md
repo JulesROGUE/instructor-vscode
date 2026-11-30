@@ -20,7 +20,7 @@ so tasks behave exactly as they do in the terminal (same agents, same AI answers
 
 ## Requirements
 
-The [instructor CLI](https://www.npmjs.com/package/instructor-cli) **0.2.0 or later**:
+The [instructor CLI](https://www.npmjs.com/package/instructor-cli) **0.2.1 or later**:
 
 ```bash
 npm i -g instructor-cli
@@ -40,7 +40,8 @@ If it is missing or outdated, the extension offers to install it.
 - **Diagnostics**: format errors (unknown question type, invalid YAML…) are underlined on the right line;
   unknown template variables and shadowed tasks are warnings.
 - **Install** tasks from a gist or a `.md` URL, **publish** tasks to a GitHub gist,
-  **generate** a task with AI, **create** one with the wizard, **create `INSTRUCTOR.md`**.
+  **generate** a task with AI, **create** one with the wizard, **create `INSTRUCTOR.md`**,
+  **delete** a task (right-click → Delete Task).
 - **Syntax highlighting** of `{{variables}}` and `{{#if}}…{{/if}}` blocks in Markdown, and **snippets**
   (`task`, `q-select`, `q-ai`, `if`…).
 

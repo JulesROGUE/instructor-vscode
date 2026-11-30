@@ -84,6 +84,22 @@ function activate(context) {
     cli.runInTerminal(['publish', ...(picked ? [picked.task.name] : [])], folder.uri.fsPath, 'publish');
   });
 
+  register('instructor.remove', async (target) => {
+    const picked = await resolveTask(store, target);
+    if (!picked) return;
+    const { task, folder } = picked;
+    const ok = await vscode.window.showWarningMessage(
+      `Delete the task "${task.name}"?`,
+      { modal: true, detail: `It will be removed from ${path.basename(task.file)} (${task.scope}). This cannot be undone.` },
+      'Delete',
+    );
+    if (ok !== 'Delete') return;
+    const res = await cli.exec(['remove', task.name, '--scope', task.scope, '-y'], folder.uri.fsPath);
+    if (res.code !== 0) throw new Error(res.stderr.trim() || res.stdout.trim());
+    await store.refresh();
+    vscode.window.showInformationMessage(`Instructor: task "${task.name}" deleted.`);
+  });
+
   register('instructor.install', async () => {
     const folder = await pickFolder();
     if (!folder) return;

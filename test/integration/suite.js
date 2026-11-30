@@ -54,7 +54,7 @@ async function run() {
 
   await check('all commands are registered', async () => {
     const all = await vscode.commands.getCommands(true);
-    for (const id of ['run', 'runInTerminal', 'preview', 'publish', 'install', 'generate', 'create', 'init', 'config', 'login', 'installCli', 'refresh', 'openTask']) {
+    for (const id of ['run', 'runInTerminal', 'preview', 'publish', 'install', 'generate', 'create', 'init', 'config', 'login', 'installCli', 'refresh', 'openTask', 'remove']) {
       assert.ok(all.includes(`instructor.${id}`), `instructor.${id}`);
     }
   });
@@ -64,6 +64,14 @@ async function run() {
     fs.appendFileSync(file, '\n---\ntask: added\n---\n\nAdded.\n');
     await vscode.commands.executeCommand('instructor.refresh');
     assert.ok(api.store.allTasks().some((t) => t.task.name === 'added'));
+  });
+
+  await check('remove through the CLI deletes the task and the view follows', async () => {
+    const res = await cli.exec(['remove', 'added', '--scope', 'project', '-y'], root);
+    assert.strictEqual(res.code, 0, res.stderr);
+    await vscode.commands.executeCommand('instructor.refresh');
+    assert.ok(!api.store.allTasks().some((t) => t.task.name === 'added'));
+    assert.ok(api.store.allTasks().some((t) => t.task.name === 'greet'));
   });
 
   await check('openTask reveals the task line', async () => {

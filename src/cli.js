@@ -3,8 +3,8 @@ const vscode = require('vscode');
 const spawn = require('cross-spawn');
 const { commandLine, compareVersions, shellKind } = require('./util');
 
-/** Oldest CLI that has `list --json --details`. */
-const MIN_CLI = '0.2.0';
+/** Oldest CLI with `list --json --details`, `remove`, and the project root never climbing to the home folder. */
+const MIN_CLI = '0.2.1';
 
 class CliError extends Error {
   constructor(message, kind) {

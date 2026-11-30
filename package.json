@@ -2,7 +2,7 @@
   "name": "instructor-vscode",
   "displayName": "Instructor",
   "description": "Run, preview, install and publish Instructor AI tasks (INSTRUCTOR.md) from VS Code, powered by the instructor CLI.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "julesrogue",
   "license": "MIT",
   "repository": {
@@ -146,6 +146,12 @@
         "command": "instructor.openLocation",
         "title": "Open Location",
         "category": "Instructor"
+      },
+      {
+        "command": "instructor.remove",
+        "title": "Delete Task",
+        "category": "Instructor",
+        "icon": "$(trash)"
       }
     ],
     "menus": {
@@ -231,6 +237,11 @@
           "command": "instructor.openTask",
           "when": "view == instructor.tasks && viewItem =~ /^task\\./",
           "group": "3_open@1"
+        },
+        {
+          "command": "instructor.remove",
+          "when": "view == instructor.tasks && viewItem =~ /^task\\./",
+          "group": "4_delete@1"
         }
       ],
       "editor/title": [
