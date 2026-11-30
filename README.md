@@ -1,5 +1,10 @@
 # Instructor for VS Code
 
+[![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/JulesROGUE.instructor-vscode?label=VS%20Code%20Marketplace)](https://marketplace.visualstudio.com/items?itemName=JulesROGUE.instructor-vscode)
+[![npm](https://img.shields.io/npm/v/instructor-cli.svg?label=instructor-cli)](https://www.npmjs.com/package/instructor-cli)
+
+Install: search **Instructor** in the Extensions view, or `code --install-extension JulesROGUE.instructor-vscode`.
+
 Run, preview, install and publish [Instructor](https://github.com/JulesROGUE/instructor-cli) AI tasks without leaving VS Code.
 
 An Instructor task is a small form + a prompt, written in Markdown (`INSTRUCTOR.md`).
